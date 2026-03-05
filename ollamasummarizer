@@ -1,0 +1,18 @@
+!ollama pull llama3.1:8b
+import ollama
+import os
+
+with open("dummyPE.txt", "r") as file:
+    data = file.read()
+
+# Create analysis prompt
+response = ollama.chat(
+model="llama3.1:8b",
+        messages=[
+            {"role": "system", "content":"You are a Cybersecurity architect assistant. Analyze the following data. summarize the rules and mark action items for remediation for each type of attack"},
+            {"role": "user", "content" : "Based on your role give me the output for the following as input : " + data}
+        ])
+action = response["message"]["content"]
+
+print("\n=== AI Hygiene Analysis ===\n")
+print(action)
